@@ -1,0 +1,50 @@
+{
+  "name": "openapi-mini",
+  "version": "0.1.0",
+  "description": "Tiny OpenAPI (YAML/JSON) → TypeScript generator with typed Axios and TanStack Query wrappers",
+  "type": "module",
+  "bin": {
+    "openapi-mini": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./query": {
+      "types": "./dist/query.d.ts",
+      "default": "./dist/query.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "example:gen": "node dist/cli.js example/petstore.yaml -o example/api.d.ts",
+    "test": "npm run build && npm run example:gen && tsc -p tsconfig.example.json && node --test test/",
+    "prepublishOnly": "npm test"
+  },
+  "peerDependencies": {
+    "@tanstack/react-query": ">=5",
+    "axios": ">=1"
+  },
+  "peerDependenciesMeta": {
+    "@tanstack/react-query": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tanstack/react-query": "^5.108.4",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "axios": "^1.22.0",
+    "react": "^19.3.1",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "license": "MIT",
+  "author": "PI Miracle"
+}
