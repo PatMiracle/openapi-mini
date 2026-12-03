@@ -2,6 +2,12 @@
 
 A tiny version of openapi-typescript + openapi-fetch + openapi-react-query, built on Axios.
 
+## Install
+
+```bash
+npm i openapi-mini
+```
+
 ## 1. Generate types (YAML or JSON)
 
 ```bash
