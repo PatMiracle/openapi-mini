@@ -1,6 +1,6 @@
 {
   "name": "openapi-mini",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tiny OpenAPI (YAML/JSON) → TypeScript generator with typed Axios and TanStack Query wrappers",
   "type": "module",
   "bin": {
