@@ -46,5 +46,13 @@
     "yaml": "^2.9.1"
   },
   "license": "MIT",
-  "author": "PI Miracle"
+  "author": "PI Miracle",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PatMiracle/openapi-mini.git"
+  },
+  "homepage": "https://github.com/PatMiracle/openapi-mini#readme",
+  "bugs": {
+    "url": "https://github.com/PatMiracle/openapi-mini/issues"
+  }
 }
