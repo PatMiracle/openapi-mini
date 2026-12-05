@@ -1,0 +1,43 @@
+---
+title: openapi-mini
+description: Generate TypeScript types from an OpenAPI spec and call your API through a typed Axios client and TanStack Query hooks.
+template: splash
+hero:
+  tagline: Write your API contract once in OpenAPI. Get compile-time checked paths, params, bodies and responses everywhere you call it.
+  actions:
+    - text: Why use it?
+      link: /start/why/
+      icon: right-arrow
+    - text: Get started
+      link: /start/getting-started/
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+```ts
+const pet = await api.get('/pets/{id}', { params: { path: { id: 1 } } });
+//    ^? Pet: typed from your spec, no hand-written interfaces
+
+await api.get('/pets/{id}');
+// ✗ Type error: path param "id" is required
+```
+
+<CardGrid stagger>
+	<Card title="One command to generate types" icon="document">
+		`npx openapi-mini openapi.yaml -o src/api.d.ts` turns an OpenAPI 3.0 or 3.1 spec (YAML or JSON,
+		local file or URL) into a single `.d.ts` file.
+	</Card>
+	<Card title="A typed Axios client" icon="seti:typescript">
+		`createClient<paths>(axios)` checks every path, method, param and body against the spec. You keep
+		your own Axios instance, interceptors and auth.
+	</Card>
+	<Card title="TanStack Query hooks" icon="rocket">
+		`useQuery`, `useMutation`, `queryKey` and `queryOptions`, with stable keys and request cancellation
+		built in. Optional: only install React Query if you use it.
+	</Card>
+	<Card title="Small enough to read" icon="magnifier">
+		A few hundred lines of source and one runtime dependency (`yaml`, used by the CLI only). No
+		code generation at runtime and nothing to configure.
+	</Card>
+</CardGrid>
