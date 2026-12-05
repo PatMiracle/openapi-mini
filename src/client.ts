@@ -10,16 +10,28 @@ export type PathsWithMethod<P, M extends HttpMethod> = {
 /** The generated operation object for `path` + `method`. */
 export type Operation<P, K extends keyof P, M extends HttpMethod> = M extends keyof P[K] ? P[K][M] : never;
 
+/** The request half of an operation: `params` and `body`. */
+export type RequestInput<O> = Omit<O, "response" | "errors">;
+
 /** What the caller passes: `params` / `body` from the spec, plus any extra axios config. */
-export type RequestOptions<O> = Omit<O, "response"> & { config?: AxiosRequestConfig };
+export type RequestOptions<O> = RequestInput<O> & { config?: AxiosRequestConfig };
 
 export type ResponseOf<O> = O extends { response: infer R } ? R : unknown;
+
+/**
+ * Union of the operation's error response bodies (generated with `--include-errors`),
+ * or `unknown` when the spec declares none.
+ */
+export type ErrorOf<O> = O extends { errors: infer E } ? E[keyof E] : unknown;
+
+/** Error responses keyed by status code, e.g. ErrorsOf<O>[404]. */
+export type ErrorsOf<O> = O extends { errors: infer E } ? E : {};
 
 type AllOptional<T> = {} extends T ? true : false;
 
 /** Options are optional only when the operation needs no required params or body. */
 export type RequestArgs<O, Extra extends unknown[] = []> =
-  AllOptional<Omit<O, "response">> extends true
+  AllOptional<RequestInput<O>> extends true
     ? [options?: RequestOptions<O>, ...Extra]
     : [options: RequestOptions<O>, ...Extra];
 

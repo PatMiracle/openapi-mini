@@ -10,10 +10,12 @@ import {
 import type { AxiosError } from "axios";
 import type {
   Client,
+  ErrorOf,
   HttpMethod,
   Operation,
   PathsWithMethod,
   RequestArgs,
+  RequestInput,
   RequestOptions,
   ResponseOf,
 } from "./client.js";
@@ -23,17 +25,20 @@ type GetOp<P, K extends Get<P>> = Operation<P, K, "get">;
 
 export type ApiQueryKey<K = string> = readonly [prefix: string, path: K, params: unknown];
 
+/** Axios error whose `response.data` is the operation's error body (unknown unless generated with --include-errors). */
+export type ApiError<O> = AxiosError<ErrorOf<O>>;
+
 /** TanStack options minus the parts we fill in (queryKey / queryFn). */
-export type ApiQueryOptions<TRes, TData = TRes> = Omit<
-  UseQueryOptions<TRes, AxiosError, TData, ApiQueryKey>,
+export type ApiQueryOptions<TRes, TData = TRes, TError = AxiosError> = Omit<
+  UseQueryOptions<TRes, TError, TData, ApiQueryKey>,
   "queryKey" | "queryFn"
 >;
 
 /** Variables for `mutate()`: may be omitted when the operation needs nothing. */
-export type MutationVars<O> = {} extends Omit<O, "response"> ? RequestOptions<O> | void : RequestOptions<O>;
+export type MutationVars<O> = {} extends RequestInput<O> ? RequestOptions<O> | void : RequestOptions<O>;
 
 export type ApiMutationOptions<O> = Omit<
-  UseMutationOptions<ResponseOf<O>, AxiosError, MutationVars<O>>,
+  UseMutationOptions<ResponseOf<O>, ApiError<O>, MutationVars<O>>,
   "mutationFn"
 >;
 
@@ -53,15 +58,18 @@ export interface QueryHooks<P> {
   /** useQuery for a GET path: api.useQuery("/pets/{id}", { params: { path: { id } } }, { enabled }) */
   useQuery<K extends Get<P>, TData = ResponseOf<GetOp<P, K>>>(
     path: K,
-    ...args: RequestArgs<GetOp<P, K>, [queryOptions?: ApiQueryOptions<ResponseOf<GetOp<P, K>>, TData>]>
-  ): UseQueryResult<TData, AxiosError>;
+    ...args: RequestArgs<
+      GetOp<P, K>,
+      [queryOptions?: ApiQueryOptions<ResponseOf<GetOp<P, K>>, TData, ApiError<GetOp<P, K>>>]
+    >
+  ): UseQueryResult<TData, ApiError<GetOp<P, K>>>;
 
   /** useMutation for any method: api.useMutation("post", "/pets").mutate({ body }) */
   useMutation<M extends HttpMethod, K extends PathsWithMethod<P, M>>(
     method: M,
     path: K,
     options?: ApiMutationOptions<Operation<P, K, M>>,
-  ): UseMutationResult<ResponseOf<Operation<P, K, M>>, AxiosError, MutationVars<Operation<P, K, M>>>;
+  ): UseMutationResult<ResponseOf<Operation<P, K, M>>, ApiError<Operation<P, K, M>>, MutationVars<Operation<P, K, M>>>;
 }
 
 /**

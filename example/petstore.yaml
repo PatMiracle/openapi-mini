@@ -26,6 +26,11 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Pet" }
+        "422":
+          description: invalid pet
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ValidationError" }
   /pets/{id}:
     parameters:
       - $ref: "#/components/parameters/PetId"
@@ -33,9 +38,17 @@ paths:
       responses:
         "200":
           $ref: "#/components/responses/PetResponse"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Error" }
     delete:
       responses:
         "204": { description: deleted }
+        "404": { description: not found }
 components:
   parameters:
     PetId: { name: id, in: path, required: true, schema: { type: integer } }
@@ -45,7 +58,23 @@ components:
       content:
         application/json:
           schema: { $ref: "#/components/schemas/Pet" }
+    NotFound:
+      description: not found
+      content:
+        application/json:
+          schema: { $ref: "#/components/schemas/Error" }
   schemas:
+    Error:
+      type: object
+      required: [message]
+      properties:
+        message: { type: string }
+    ValidationError:
+      type: object
+      required: [message, fields]
+      properties:
+        message: { type: string }
+        fields: { type: object, additionalProperties: { type: string } }
     PetStatus:
       type: string
       enum: [available, pending, sold]

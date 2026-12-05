@@ -21,7 +21,7 @@
   ],
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "example:gen": "node dist/cli.js example/petstore.yaml -o example/api.d.ts",
+    "example:gen": "node dist/cli.js example/petstore.yaml -o example/api.d.ts && node dist/cli.js example/petstore.yaml -o example/api-errors.d.ts --include-errors",
     "test": "npm run build && npm run example:gen && tsc -p tsconfig.example.json && node --test test/",
     "prepublishOnly": "npm test"
   },

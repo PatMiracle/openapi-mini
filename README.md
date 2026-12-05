@@ -13,6 +13,7 @@ npm i openapi-mini
 ```bash
 npx openapi-mini ./openapi.yaml -o ./src/api.d.ts
 npx openapi-mini https://api.example.com/openapi.json -o ./src/api.d.ts
+npx openapi-mini ./openapi.yaml -o ./src/api.d.ts --include-errors   # also type error responses
 ```
 
 ## 2. Axios
@@ -48,17 +49,37 @@ create.mutate({ body: { name: "Rex" } });
 queryClient.prefetchQuery($api.queryOptions("/pets"));
 ```
 
+## Typed errors (`--include-errors`)
+
+With `--include-errors`, every non-2xx response (`404`, `4XX`, `default`…) is added to the operation as
+`errors: { [status]: Body }`. The hooks then type `error.response.data` as the union of those bodies:
+
+```ts
+const { error } = $api.useQuery("/pets/{id}", { params: { path: { id } } });
+error?.response?.data.message; // components["schemas"]["Error"]
+
+// With the plain client, narrow it yourself:
+import { isAxiosError } from "axios";
+import type { ErrorOf, ErrorsOf, Operation } from "openapi-mini";
+type GetPet = Operation<paths, "/pets/{id}", "get">;
+type NotFound = ErrorsOf<GetPet>[404];
+if (isAxiosError<ErrorOf<GetPet>>(err)) err.response?.data;
+```
+
+Without the flag, errors stay `AxiosError<unknown>`.
+
 ## What the generator supports
 
 OpenAPI 3.0 and 3.1: `$ref` (local), objects, arrays, enums, `const`, `allOf` / `oneOf` / `anyOf`,
 `nullable` and type arrays, `additionalProperties`, path/query/header params (path-level and operation-level),
-JSON request bodies, the first 2xx response (`void` when it has no body). Descriptions become JSDoc.
+JSON request bodies, the first 2xx response (`void` when it has no body), and error responses with
+`--include-errors`. Descriptions become JSDoc.
 
-It does not support Swagger 2.0, external file `$ref`s, or typed error responses.
+It does not support Swagger 2.0 or external file `$ref`s.
 
 ## Develop
 
 ```bash
 npm install
-npm test   # build, generate example/api.d.ts from example/petstore.yaml, type-check example/usage.tsx, run tests
+npm test   # build, generate example/api.d.ts and example/api-errors.d.ts from example/petstore.yaml, type-check example/*.tsx, run tests
 ```

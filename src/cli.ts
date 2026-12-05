@@ -4,10 +4,14 @@ import { dirname } from "node:path";
 import { parse } from "yaml";
 import { generate } from "./generate.js";
 
-const USAGE = `Usage: openapi-mini <spec.yaml | spec.json | https://...> -o <output.ts>
+const USAGE = `Usage: openapi-mini <spec.yaml | spec.json | https://...> -o <output.ts> [--include-errors]
 
 Converts an OpenAPI 3.x spec (YAML or JSON) into TypeScript types.
-Without -o the result is printed to stdout.`;
+Without -o the result is printed to stdout.
+
+Options:
+  -o, --output <file>  Write the types to <file>
+  --include-errors     Also type non-2xx responses as \`errors\` on each operation`;
 
 async function main() {
   const args = process.argv.slice(2);
@@ -18,8 +22,11 @@ async function main() {
 
   let input: string | undefined;
   let output: string | undefined;
+  let includeErrors = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "-o" || args[i] === "--output") output = args[++i];
+    else if (args[i] === "--include-errors") includeErrors = true;
+    else if (args[i].startsWith("-")) throw new Error(`Unknown option ${args[i]}.\n\n` + USAGE);
     else input ??= args[i];
   }
   if (!input) throw new Error("Missing input file.\n\n" + USAGE);
@@ -35,7 +42,7 @@ async function main() {
   const doc = parse(text);
   if (!doc?.openapi) throw new Error(`${input} does not look like an OpenAPI 3.x document (no "openapi" field).`);
 
-  const ts = generate(doc);
+  const ts = generate(doc, { includeErrors });
   if (!output) {
     process.stdout.write(ts);
     return;

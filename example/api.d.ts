@@ -40,6 +40,13 @@ export interface paths {
 
 export interface components {
   schemas: {
+    Error: {
+      message: string;
+    };
+    ValidationError: {
+      message: string;
+      fields: Record<string, string>;
+    };
     PetStatus: "available" | "pending" | "sold";
     NewPet: {
       /** The pet's name */
@@ -54,6 +61,8 @@ export interface components {
   };
 }
 
+export type Error = components["schemas"]["Error"];
+export type ValidationError = components["schemas"]["ValidationError"];
 export type PetStatus = components["schemas"]["PetStatus"];
 export type NewPet = components["schemas"]["NewPet"];
 export type Pet = components["schemas"]["Pet"];

@@ -39,3 +39,27 @@ test("generate handles 3.1 type arrays and refs", () => {
   assert.match(ts, /"my-thing": string \| null;/);
   assert.match(ts, /export type MyThing = components\["schemas"\]\["my-thing"\];/);
 });
+
+test("generate emits errors only with includeErrors", () => {
+  const doc = {
+    openapi: "3.0.3",
+    paths: {
+      "/x": {
+        get: {
+          responses: {
+            200: { description: "ok", content: { "application/json": { schema: { type: "string" } } } },
+            404: { description: "missing" },
+            "4XX": { description: "client", content: { "application/json": { schema: { type: "number" } } } },
+            default: { description: "err", content: { "application/json": { schema: { type: "boolean" } } } },
+          },
+        },
+        // "default" is the success response here, so it must not also be an error.
+        delete: { responses: { default: { description: "x" } } },
+      },
+    },
+  };
+  assert.doesNotMatch(generate(doc), /errors/);
+  const ts = generate(doc, { includeErrors: true });
+  assert.match(ts, /response: string;\n\s+errors: \{\n\s+"404": void;\n\s+"4XX": number;\n\s+default: boolean;\n\s+\};/);
+  assert.equal(ts.match(/errors:/g).length, 1);
+});
