@@ -96,9 +96,9 @@ function PetName({ id }: { id: number }) {
 }
 ```
 
-See [TanStack Query hooks](/guides/tanstack-query/) for mutations, cache invalidation and prefetching.
+See [TanStack Query hooks](../../guides/tanstack-query/) for mutations, cache invalidation and prefetching.
 
 ## What next?
 
-- [Building an API with a spec](/guides/spec-first-workflow/) shows the workflow end to end.
-- [The generated shape](/reference/generated-shape/) explains what's in `api.d.ts`.
+- [Building an API with a spec](../../guides/spec-first-workflow/) shows the workflow end to end.
+- [The generated shape](../../reference/generated-shape/) explains what's in `api.d.ts`.

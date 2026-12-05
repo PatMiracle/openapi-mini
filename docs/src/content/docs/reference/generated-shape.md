@@ -110,7 +110,7 @@ type GetPetPathParams = GetPet['params']['path'];  // { id: number }
 ```
 
 Or use the helpers from `openapi-mini`: `Operation`, `ResponseOf`, `ErrorOf`, `ErrorsOf`,
-`RequestOptions` and `PathsWithMethod`. See the [API reference](/reference/api/#types).
+`RequestOptions` and `PathsWithMethod`. See the [API reference](../api/#types).
 
 :::caution
 If you build tooling on top of this shape, note that `params`, `body`, `response`, `errors` and the three

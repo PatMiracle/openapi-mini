@@ -13,7 +13,7 @@ openapi-mini <spec.yaml | spec.json | https://...> -o <output.ts> [--include-err
 | --- | --- |
 | `<input>` | Path to a YAML or JSON file, or an `http://` / `https://` URL. The first positional argument is used. |
 | `-o`, `--output <file>` | Where to write the types. Parent folders are created. Without it, the types are printed to stdout. |
-| `--include-errors` | Also type each operation's non-2xx responses as `errors`. See [the generated shape](/reference/generated-shape/#errors). |
+| `--include-errors` | Also type each operation's non-2xx responses as `errors`. See [the generated shape](../generated-shape/#errors). |
 | `-h`, `--help` | Print usage. Also shown when run with no arguments. |
 
 On success with `-o`, a confirmation line (`✔ input → output`) is printed to **stderr**, so stdout

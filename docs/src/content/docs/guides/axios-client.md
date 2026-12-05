@@ -125,7 +125,7 @@ It is typed the same way as the per-method functions.
 Non-2xx responses reject with Axios's own `AxiosError`, exactly as plain Axios does. By default openapi-mini
 doesn't type error bodies. Most APIs use one error structure for every endpoint, so it is usually
 enough to type that structure once and narrow errors with it
-([why errors are off by default](/guides/generating-types/#why-errors-are-left-out-by-default)):
+([why errors are off by default](../generating-types/#why-errors-are-left-out-by-default)):
 
 ```ts
 import { isAxiosError } from 'axios';
@@ -166,4 +166,4 @@ type GetPath = PathsWithMethod<paths, 'get'>;          // '/pets' | '/pets/{id}'
 type PetResponse = ResponseOf<Operation<paths, '/pets/{id}', 'get'>>; // Pet
 ```
 
-See the [API reference](/reference/api/) for every exported type.
+See the [API reference](../../reference/api/) for every exported type.

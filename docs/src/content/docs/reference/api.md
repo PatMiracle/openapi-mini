@@ -21,7 +21,7 @@ function generate(doc: any): string;
 ```
 
 Converts a parsed OpenAPI 3.0/3.1 document to TypeScript source. It doesn't read files, fetch URLs or
-validate the document. See [Generating types](/guides/generating-types/#from-code).
+validate the document. See [Generating types](../../guides/generating-types/#from-code).
 
 ### `createClient<P>(axios)`
 
@@ -48,7 +48,7 @@ interface Client<P> {
 ```
 
 (Signatures simplified.) Each method accepts only the paths that support it, and `options` is required
-when the operation has any required params or body. See [The Axios client](/guides/axios-client/).
+when the operation has any required params or body. See [The Axios client](../../guides/axios-client/).
 
 ### `buildUrl(path, pathParams?)`
 
@@ -108,7 +108,7 @@ function createQueryHooks<P>(client: Client<P>, keyPrefix?: string): QueryHooks<
 | `queryKey` | `(path, options?) => ['prefix', path, params]` | The key used for a GET request |
 | `queryOptions` | `(path, options?) => { queryKey, queryFn }` | For `useSuspenseQuery`, `prefetchQuery`, `fetchQuery`, `useQueries` |
 
-See [TanStack Query hooks](/guides/tanstack-query/) for examples.
+See [TanStack Query hooks](../../guides/tanstack-query/) for examples.
 
 ### Types
 

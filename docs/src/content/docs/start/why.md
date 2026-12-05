@@ -132,13 +132,13 @@ want these trade-offs:
 | Data fetching | Optional **TanStack Query** hooks via a separate `openapi-mini/query` entry point |
 | Output | One `.d.ts` file with a simple `params` / `body` / `response` shape per operation |
 | Runtime size | The client is a few dozen lines; the only dependency (`yaml`) is used by the CLI alone |
-| Scope | OpenAPI 3.0 and 3.1, local `$ref`s, JSON bodies, the success response, and error responses on request (`--include-errors`). See [Limitations](/reference/limitations/) |
+| Scope | OpenAPI 3.0 and 3.1, local `$ref`s, JSON bodies, the success response, and error responses on request (`--include-errors`). See [Limitations](../../reference/limitations/) |
 
 If you need Swagger 2.0 or multi-file specs, a larger tool is the better fit.
 If you use Axios and want something you can read end to end in an afternoon, this is it.
 
 ## Next steps
 
-- [Getting started](/start/getting-started/): install, generate and make your first typed call.
-- [Building an API with a spec](/guides/spec-first-workflow/): a full spec-first workflow, from the
+- [Getting started](../getting-started/): install, generate and make your first typed call.
+- [Building an API with a spec](../../guides/spec-first-workflow/): a full spec-first workflow, from the
   first YAML file to CI.

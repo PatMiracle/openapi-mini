@@ -4,6 +4,9 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	// Served by GitHub Pages at https://patmiracle.github.io/openapi-mini/
+	site: 'https://patmiracle.github.io',
+	base: '/openapi-mini',
 	integrations: [
 		starlight({
 			title: 'openapi-mini',
